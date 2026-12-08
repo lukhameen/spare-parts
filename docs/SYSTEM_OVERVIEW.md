@@ -14,7 +14,7 @@ A full-featured web application for managing car spare parts shops with modern p
 │   ├── .htaccess                   # Apache rewrite rules & security
 │   ├── SETUP.sh                    # Automated installation script
 │   ├── README.md                   # Full documentation
-│   ├── QUICKSTART.txt              # Quick installation guide
+│   ├── docs/QUICKSTART.txt         # Quick installation guide
 │   └── SYSTEM_OVERVIEW.md          # This file
 │
 ├── 🗄️ Database
@@ -46,7 +46,7 @@ A full-featured web application for managing car spare parts shops with modern p
 │       └── get_sale.php          # Fetch sale details by ID
 │
 ├── 🔐 Authentication
-│   ├── login.php                  # Login page (admin/admin123)
+│   ├── login.php                  # Login page (admin/password)
 │   ├── logout.php                 # Logout handler
 │   └── index.php                  # Redirects to dashboard
 │
@@ -306,7 +306,7 @@ WHERE table_schema = "skspare_db";
 
 ### Default Credentials
 - Username: `admin`
-- Password: `admin123`
+- Password: `password`
 - **IMPORTANT**: Change these immediately after first login
 
 ### Common Issues & Solutions

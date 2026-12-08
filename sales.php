@@ -23,9 +23,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
             $approved_at = ($current_user['role'] === 'admin') ? date('Y-m-d H:i:s') : null;
 
             foreach ($cart_items as $item) {
-                $product_id = $item['product_id'];
+                $product_id = (int)$item['product_id'];
                 $product_name = $item['product_name'];
-                $quantity = $item['quantity'];
+                $quantity = (int)$item['quantity'];
                 $actual_sale_price = $item['price'];
                 $purchase_price = $item['purchase_price'];
                 $original_sale_price = $item['original_price'];

@@ -8,12 +8,12 @@ $message_type = 'success';
 
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'add') {
-    $sale_id = $_POST['sale_id'] ?? 0;
-    $original_product_id = $_POST['original_product_id'] ?? 0;
+    $sale_id = (int)($_POST['sale_id'] ?? 0);
+    $original_product_id = (int)($_POST['original_product_id'] ?? 0);
     $original_product_name = $_POST['original_product_name'] ?? '';
     $original_amount = $_POST['original_amount'] ?? 0;
     $return_type = $_POST['return_type'] ?? '';
-    $new_product_id = $_POST['new_product_id'] ?? null;
+    $new_product_id = isset($_POST['new_product_id']) && $_POST['new_product_id'] !== '' ? (int)$_POST['new_product_id'] : null;
     $new_product_name = $_POST['new_product_name'] ?? null;
     $new_amount = $_POST['new_amount'] ?? null;
     $return_date = $_POST['return_date'] ?? date('Y-m-d');

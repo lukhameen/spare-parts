@@ -9,7 +9,7 @@ $message_type = 'success';
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'add') {
     $return_id = $_POST['return_id'] ?? null;
-    $product_id = $_POST['product_id'] ?? 0;
+    $product_id = (int)($_POST['product_id'] ?? 0);
     $product_name = $_POST['product_name'] ?? '';
     $repair_cost = $_POST['repair_cost'] ?? 0;
     $description = $_POST['description'] ?? '';
@@ -58,7 +58,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
 
 // Handle delete
 if (isset($_GET['delete'])) {
-    $id = $_GET['delete'];
+    $id = (int)$_GET['delete'];
 
     $conn = getDBConnection();
     $conn->begin_transaction();

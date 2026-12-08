@@ -132,7 +132,7 @@ CREATE TABLE IF NOT EXISTS losses (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
--- Insert default admin user (password: admin123)
+-- Insert default admin user (password: password)
 INSERT INTO users (username, password, full_name, email)
 VALUES ('admin', '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi', 'Administrator', 'admin@skspare.com')
 ON DUPLICATE KEY UPDATE username=username;

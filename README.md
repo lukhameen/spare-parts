@@ -1,6 +1,22 @@
-# SK Spare Parts Management System
+<div align="center">
 
-A comprehensive web-based management system for car spare parts shops, built with PHP and MySQL.
+# 🔧 SK Spare Parts Management System
+
+**Free, open-source inventory & sales system for car spare-parts shops**
+
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+![PHP](https://img.shields.io/badge/PHP-7.4%2B-777BB4?logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-5.7%2B-4479A1?logo=mysql&logoColor=white)
+![No framework](https://img.shields.io/badge/framework-none-lightgrey)
+
+Products · Purchases · Sales with approval · Receipts · Returns & exchanges · Repairs · Losses · Spendings · Profit reports
+
+</div>
+
+---
+
+Built for real spare-parts shops in Tanzania. Plain PHP and MySQL, with no framework and no build step,
+so it runs on any cheap shared host or VPS. Prices are in TZS by default.
 
 ## Features
 
@@ -93,16 +109,26 @@ http://skspare.local/dashboard.php
 
 3. **Default credentials:**
 - Username: `admin`
-- Password: `admin123`
+- Password: `password`
+
+> ⚠️ **Change the admin password immediately after your first login.**
 
 ### Manual Installation
 
 1. **Create database:**
 ```bash
-mysql -u root < /var/www/skspare/database/schema.sql
+mysql -u root -p -e "CREATE DATABASE skspare_db"
+mysql -u root -p skspare_db < database/schema.sql
+mysql -u root -p skspare_db < database/update_schema.sql
 ```
 
-2. **Configure Apache:**
+2. **Add your database login** (this file is git-ignored, so it is never committed):
+```bash
+cp config/db.local.example.php config/db.local.php
+nano config/db.local.php
+```
+
+3. **Configure Apache:**
 ```bash
 sudo cp /var/www/skspare/apache-config.conf /etc/apache2/sites-available/skspare.conf
 sudo a2ensite skspare.conf
@@ -110,7 +136,7 @@ sudo a2enmod rewrite
 sudo systemctl restart apache2
 ```
 
-3. **Set permissions:**
+4. **Set permissions:**
 ```bash
 sudo chown -R www-data:www-data /var/www/skspare
 sudo chmod -R 755 /var/www/skspare
@@ -118,13 +144,16 @@ sudo chmod -R 755 /var/www/skspare
 
 ## Database Configuration
 
-The system uses MySQL without password for root user. To modify:
+Credentials are **never stored in the code**. `config/database.php` loads them from:
 
-Edit `/var/www/skspare/config/database.php`:
+1. `config/db.local.php` (copy from `config/db.local.example.php`; ignored by git), or
+2. environment variables `DB_HOST`, `DB_USER`, `DB_PASS`, `DB_NAME`.
+
 ```php
+// config/db.local.php
 define('DB_HOST', 'localhost');
-define('DB_USER', 'root');
-// Copy config/db.local.example.php to config/db.local.php and set DB_PASS there
+define('DB_USER', 'your_db_user');
+define('DB_PASS', 'your_db_password');
 define('DB_NAME', 'skspare_db');
 ```
 
@@ -268,17 +297,37 @@ Net Profit = Gross Profit - Total Spendings - Total Losses
 └── README.md              # This file
 ```
 
-## Support
+## Documentation
 
-For issues or questions, please check:
-1. Error logs in `/var/log/apache2/`
-2. Database connectivity
-3. File permissions
+- [Quick start](docs/QUICKSTART.txt)
+- [System overview](docs/SYSTEM_OVERVIEW.md)
+- [User management guide](docs/USER_MANAGEMENT_GUIDE.md)
+
+## Security notes
+
+- Change the default `admin` password on first login.
+- Serve the app over **HTTPS** in production.
+- Keep `config/db.local.php` out of version control (already in `.gitignore`).
+- Forms do not yet use CSRF tokens. Contributions are welcome.
+
+Found a security issue? Please open a private security advisory on GitHub rather than a public issue.
+
+## Contributing
+
+Pull requests are welcome! Ideas: CSRF protection, barcode scanning, SMS receipts, mobile-money payments, multi-branch stock.
+
+1. Fork the repo
+2. Create a branch: `git checkout -b feature/my-feature`
+3. Commit and open a pull request
 
 ## License
 
-This system is provided as-is for use in spare parts shops.
+Released under the [MIT License](LICENSE). Free for personal and commercial use.
 
 ---
 
-**SK Spare Parts Management System** - Professional inventory and sales management
+<div align="center">
+
+Built by **[Lukhameen Sagar](https://github.com/lukhameen)** · **[LK Technology](https://lktech.tz)** 🇹🇿
+
+</div>

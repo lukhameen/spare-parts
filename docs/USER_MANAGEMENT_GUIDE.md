@@ -131,7 +131,7 @@ Password: john123
 
 ### Scenario 1: Shop Owner (Admin)
 ```
-Login: admin / admin123
+Login: admin / password
 Access: Full system
 Can: Everything including managing employees
 ```
@@ -151,7 +151,7 @@ Cannot: View reports, manage inventory, etc.
 **Step by Step:**
 
 1. **Login as admin**
-   - Use current credentials: `admin / admin123`
+   - Use current credentials: `admin / password`
 
 2. **Go to Users page**
    - Click "Users" in the System section of sidebar
@@ -254,7 +254,7 @@ UPDATE users
 SET password = '$2y$10$92IXUNpkjO0rOQ5byMi.Ye4oKoEa3Ro9llC/.og/at2.uheWG/igi'
 WHERE username = 'admin';
 ```
-This resets to: `admin123`
+This resets to: `password`
 
 ---
 

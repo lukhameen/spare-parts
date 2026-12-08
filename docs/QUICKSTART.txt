@@ -16,7 +16,7 @@ INSTALLATION (Run these commands):
 
 4. Login with default credentials:
    Username: admin
-   Password: admin123
+   Password: password
 
 MANUAL DATABASE SETUP (if needed):
 -----------------------------------
@@ -73,7 +73,7 @@ IMPORTANT NOTES:
 ----------------
 
 - Database: Uses MySQL with root user (no password)
-- Default login: admin / admin123 (CHANGE THIS!)
+- Default login: admin / password (CHANGE THIS!)
 - Spendings must be "submitted" to appear in reports
 - Repair costs automatically added to losses
 - Net Profit = Gross Profit - Spendings - Losses

@@ -4,8 +4,8 @@ RewriteEngine On
 RewriteCond %{REQUEST_FILENAME} !-f
 RewriteCond %{REQUEST_FILENAME} !-d
 
-# Enable error reporting for debugging (remove in production)
-php_flag display_errors On
+# Do not show PHP errors to visitors (they leak server details)
+php_flag display_errors Off
 php_value error_reporting E_ALL
 
 # Set default charset
