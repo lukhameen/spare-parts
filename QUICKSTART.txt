@@ -1,0 +1,98 @@
+================================================================================
+SK SPARE PARTS MANAGEMENT SYSTEM - QUICK START GUIDE
+================================================================================
+
+INSTALLATION (Run these commands):
+----------------------------------
+
+1. Make setup script executable:
+   sudo chmod +x /var/www/skspare/SETUP.sh
+
+2. Run the setup script:
+   sudo /var/www/skspare/SETUP.sh
+
+3. Access the system:
+   http://localhost/dashboard.php
+
+4. Login with default credentials:
+   Username: admin
+   Password: admin123
+
+MANUAL DATABASE SETUP (if needed):
+-----------------------------------
+
+mysql -u root
+CREATE DATABASE skspare_db;
+USE skspare_db;
+SOURCE /var/www/skspare/database/schema.sql;
+exit;
+
+APACHE CONFIGURATION (if needed):
+----------------------------------
+
+sudo cp /var/www/skspare/apache-config.conf /etc/apache2/sites-available/skspare.conf
+sudo a2ensite skspare.conf
+sudo a2enmod rewrite
+sudo systemctl restart apache2
+
+FILE PERMISSIONS:
+-----------------
+
+sudo chown -R www-data:www-data /var/www/skspare
+sudo chmod -R 755 /var/www/skspare
+
+SYSTEM FEATURES:
+----------------
+
+✓ Dashboard with analytics and date filtering
+✓ Category management
+✓ Product management (with stock tracking)
+✓ Supplier management
+✓ Purchase transactions (updates stock automatically)
+✓ Sales transactions (with receipt generation)
+✓ Spending management (with submit workflow)
+✓ Returns & Exchange system (same/different product)
+✓ Repair tracking (automatically creates losses)
+✓ Loss management (repair + other losses)
+✓ Comprehensive reports (with profit calculations)
+✓ Modern purple neon theme with white background
+
+WORKFLOW EXAMPLE:
+-----------------
+
+1. Add Categories: Categories > Add category name
+2. Add Products: Products > Add name, category, prices, stock
+3. Add Supplier: Suppliers > Add name, contact, location
+4. Record Purchase: Purchases > Select supplier, product, quantity, prices
+5. Make Sale: Sales > Search product, enter quantity, adjust price, complete
+6. View Receipt: Automatic after sale or from sales history
+7. Process Return: Returns > Enter sale ID, choose exchange type
+8. Generate Report: Reports > Select date range, view/print
+
+IMPORTANT NOTES:
+----------------
+
+- Database: Uses MySQL with root user (no password)
+- Default login: admin / admin123 (CHANGE THIS!)
+- Spendings must be "submitted" to appear in reports
+- Repair costs automatically added to losses
+- Net Profit = Gross Profit - Spendings - Losses
+- All stock updates are automatic
+- Receipts are printable
+
+TROUBLESHOOTING:
+----------------
+
+If you can't access the system:
+- Check Apache: sudo systemctl status apache2
+- Check MySQL: sudo systemctl status mysql
+- Check logs: sudo tail -f /var/log/apache2/error.log
+
+If database connection fails:
+- Verify MySQL is running
+- Check config/database.php settings
+- Test connection: mysql -u root
+
+================================================================================
+For detailed documentation, see README.md
+================================================================================

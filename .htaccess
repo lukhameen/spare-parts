@@ -1,0 +1,21 @@
+RewriteEngine On
+
+# Redirect to login if not authenticated
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+
+# Enable error reporting for debugging (remove in production)
+php_flag display_errors On
+php_value error_reporting E_ALL
+
+# Set default charset
+AddDefaultCharset UTF-8
+
+# Disable directory browsing
+Options -Indexes
+
+# Protect sensitive files
+<FilesMatch "\.(sql|conf|env)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>

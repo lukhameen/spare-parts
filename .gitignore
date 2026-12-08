@@ -1,0 +1,10 @@
+# Local database credentials (never commit)
+config/db.local.php
+.env
+*.local.php
+!config/db.local.example.php
+
+# Dumps / logs / OS files
+*.sql.gz
+*.log
+.DS_Store
